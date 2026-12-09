@@ -36,11 +36,11 @@ resource "aws_ecs_task_definition" "renovate" {
           },
           {
             name  = "CONFIG_TEMPLATE_KEY"
-            value = "${aws_s3_object.object.id}"
+            value = "${aws_s3_object.object.key}"
           },
           {
             name  = "GENERATE_CONFIG_OUTPUT"
-            value = "/data/${aws_s3_object.object.id}"
+            value = "/data/${aws_s3_object.object.key}"
           },
         ]
         essential = false
@@ -83,7 +83,7 @@ resource "aws_ecs_task_definition" "renovate" {
           },
           {
             name  = "RENOVATE_CONFIG_FILE"
-            value = "/data/${aws_s3_object.object.id}"
+            value = "/data/${aws_s3_object.object.key}"
           },
         ]
         essential = true
